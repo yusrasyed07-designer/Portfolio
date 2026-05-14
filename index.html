@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yusra Ali — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:     #1c1917;
+    --mid:     #6b6560;
+    --light:   #a09890;
+    --rule:    #e8e2dc;
+    --bg:      #faf8f5;
+    --white:   #ffffff;
+    --accent:  #8b5e52;
+    --accent2: #c4a882;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s ease forwards;
+  }
+
+  .hero-eyebrow-line {
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-eyebrow span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(56px, 7vw, 100px);
+    font-weight: 400;
+    line-height: 1.0;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s ease forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-body {
+    margin-top: 32px;
+    max-width: 520px;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.85;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s ease forwards;
+  }
+
+  .hero-meta {
+    margin-top: 48px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s ease forwards;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-stat strong {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .hero-stat span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .hero-actions {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s ease forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 32px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .btn-dark:hover { background: var(--accent); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  .hero-scroll {
+    margin-top: auto;
+    padding-top: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.7s ease forwards;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: var(--light);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  .scroll-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light);
+    writing-mode: vertical-rl;
+  }
+
+  /* ─── SECTION BASE ─── */
+  .section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    padding: 100px 60px;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .label-line {
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .label span {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .section-heading em { font-style: italic; color: var(--accent); }
+
+  .section-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.9;
+    max-width: 560px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 0 60px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 56px;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .tools-block {
+    margin-top: 32px;
+  }
+
+  .tools-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 14px;
+  }
+
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tool-chip {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--mid);
+    border: 1px solid var(--rule);
+    padding: 7px 16px;
+    transition: all 0.2s;
+  }
+
+  .tool-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .about-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .detail-row:first-child { border-top: 1px solid var(--rule); }
+
+  .detail-key {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .detail-val {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  /* ─── WORK ─── */
+  .work-section { background: var(--white); }
+
+  .work-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+  }
+
+  .project-card {
+    background: var(--white);
+    padding: 40px 36px 36px;
+    position: relative;
+    transition: background 0.3s ease;
+    overflow: hidden;
+  }
+
+  .project-card:hover { background: var(--bg); }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 36px; right: 36px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-type {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .project-num {
+    position: absolute;
+    top: 36px; right: 36px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px;
+    color: var(--rule);
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-tag {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--light);
+    background: var(--bg);
+    padding: 4px 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── CLIENTS BAND ─── */
+  .clients-band {
+    background: var(--ink);
+    padding: 64px 60px;
+  }
+
+  .clients-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .clients-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .clients-heading em { font-style: italic; color: var(--accent2); }
+
+  .clients-list {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .client-item {
+    padding: 20px 36px;
+    border-left: 1px solid rgba(255,255,255,0.1);
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .client-item:first-child { border-left: none; }
+
+  .client-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .client-type {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    margin-top: 56px;
+  }
+
+  .skill-card {
+    background: var(--bg);
+    padding: 36px 28px;
+    transition: background 0.25s;
+  }
+
+  .skill-card:hover { background: var(--white); }
+
+  .skill-icon {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .skill-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .skill-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+
+  /* ─── PHILOSOPHY ─── */
+  .philosophy-section {
+    background: var(--accent);
+    padding: 100px 60px;
+    text-align: center;
+  }
+
+  .philosophy-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3.5vw, 42px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--white);
+    max-width: 760px;
+    margin: 0 auto 28px;
+    line-height: 1.4;
+  }
+
+  .philosophy-attr {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+    margin-top: 56px;
+  }
+
+  .contact-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-key {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .contact-val {
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  a.contact-val:hover { color: var(--accent); }
+
+  .contact-right-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .contact-right-text em { font-style: italic; color: var(--accent); }
+
+  .contact-note {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 36px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--white);
+  }
+
+  .footer-name em { font-style: italic; color: var(--accent2); }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-email {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .footer-email:hover { color: var(--accent2); }
+
+  /* ─── REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 24px; }
+    .hero, .section, .section-full { padding-left: 24px; padding-right: 24px; }
+    .divider { margin: 0 24px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .project-grid, .skills-grid { grid-template-columns: 1fr 1fr; }
+    .clients-inner { grid-template-columns: 1fr; gap: 32px; }
+    .clients-band, .philosophy-section { padding-left: 24px; padding-right: 24px; }
+    footer { padding: 28px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .project-grid, .skills-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 48px; }
+    .hero-meta { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Yusra <em style="font-style:italic; font-family:'DM Serif Display',serif;">Ali</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-line"></div>
+    <span>Graphic Designer · Nagpur, India</span>
+  </div>
+
+  <h1 class="hero-title">
+    Yusra<br><em>Ali</em>
+  </h1>
+
+  <p class="hero-body">
+    I design with intention — creating print and digital visuals that are clean, meaningful, and crafted to leave a lasting impression. Specialising in Islamic stationery, brand collateral, and print design.
+  </p>
+
+  <div class="hero-meta">
+    <div class="hero-stat">
+      <strong>2+</strong>
+      <span>Years Experience</span>
+    </div>
+    <div class="hero-stat">
+      <strong>13+</strong>
+      <span>Product Lines</span>
+    </div>
+    <div class="hero-stat">
+      <strong>3</strong>
+      <span>Brand Clients</span>
+    </div>
+    <div class="hero-stat">
+      <strong>Canva</strong>
+      <span>Primary Tool</span>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a href="#work" class="btn btn-dark">View Projects</a>
+    <a href="#contact" class="btn btn-ghost">Contact Me</a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="label reveal">
+    <div class="label-line"></div>
+    <span>About</span>
+  </div>
+  <h2 class="section-heading reveal">Designing with<br><em>purpose & clarity</em></h2>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm Yusra Ali, a graphic designer from Nagpur with 2+ years of experience and expertise in Canva. I specialise in Islamic stationery and print design, creating meaningful and aesthetically pleasing visuals with a clean and elegant style.</p>
+      <p>From dua cards, planners, brochures, flyers, and booklets to custom prints and branding materials, I enjoy designing pieces that communicate ideas beautifully and leave a lasting impact.</p>
+      <p>My work under <strong>Amanah Creates</strong> has reached individual customers and organisations alike — including Al-Khair Foundation, GIO, and Sobani's — where I've delivered custom design solutions at scale.</p>
+
+      <div class="tools-block">
+        <p class="tools-label">Tools & Software</p>
+        <div class="tools-row">
+          <span class="tool-chip">Canva (Expert)</span>
+          <span class="tool-chip">Adobe Photoshop</span>
+          <span class="tool-chip">Adobe Illustrator</span>
+          <span class="tool-chip">Print Design</span>
+          <span class="tool-chip">Digital Illustration</span>
+          <span class="tool-chip">Layout & Typography</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-details reveal reveal-delay-1">
+      <div class="detail-row">
+        <span class="detail-key">Name</span>
+        <span class="detail-val">Yusra Ali</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Role</span>
+        <span class="detail-val">Graphic Designer</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Location</span>
+        <span class="detail-val">Nagpur, Maharashtra</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Experience</span>
+        <span class="detail-val">2+ Years</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Specialisation</span>
+        <span class="detail-val">Islamic Stationery & Print</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Brand</span>
+        <span class="detail-val">@amanah.creates</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Availability</span>
+        <span class="detail-val">Open to Opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WORK -->
+<section id="work" class="section-full work-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="work-intro">
+      <div>
+        <div class="label reveal">
+          <div class="label-line"></div>
+          <span>Selected Work</span>
+        </div>
+        <h2 class="section-heading reveal">Projects &<br><em>Collaborations</em></h2>
+      </div>
+      <p class="section-sub reveal" style="margin-bottom: 0;">A selection of original design work — from self-published stationery products to custom brand partnerships.</p>
+    </div>
+
+    <div class="project-grid">
+      <div class="project-card reveal">
+        <span class="project-num">01</span>
+        <p class="project-type">Planner Design</p>
+        <h3 class="project-title">Ramadan Planner 2025</h3>
+        <p class="project-desc">A full spiral-bound planner with fasting & Qur'an trackers, Surah shelf, Ashra-based daily pages, dua lists, and reflection spreads. Designed for both utility and beauty.</p>
+        <div class="project-tags">
+          <span class="project-tag">Print Design</span>
+          <span class="project-tag">Layout</span>
+          <span class="project-tag">Self-Published</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <span class="project-num">02</span>
+        <p class="project-type">Card & Stationery Design</p>
+        <h3 class="project-title">Dua Card Sets</h3>
+        <p class="project-desc">10-card bilingual flashcard sets featuring Prophetic duas and Quranic verses. Each card is individually illustrated with a distinct visual theme and Arabic typography.</p>
+        <div class="project-tags">
+          <span class="project-tag">Illustration</span>
+          <span class="project-tag">Typography</span>
+          <span class="project-tag">Arabic Script</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <span class="project-num">03</span>
+        <p class="project-type">Product Design</p>
+        <h3 class="project-title">Adhkar Keychain</h3>
+        <p class="project-desc">A compact booklet-style keychain with morning and evening Adhkar. Designed for portability and daily use, featuring floral illustration and clean typography.</p>
+        <div class="project-tags">
+          <span class="project-tag">Product Design</span>
+          <span class="project-tag">Illustration</span>
+          <span class="project-tag">Best-Seller</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-num">04</span>
+        <p class="project-type">Brand Collaboration</p>
+        <h3 class="project-title">Al-Khair Foundation</h3>
+        <p class="project-desc">End-to-end design system for an Islamic education foundation: Dua stickers, Shifa cards, neighbour cards, certificates, workbooks, course booklets, banners, and flyers.</p>
+        <div class="project-tags">
+          <span class="project-tag">Brand Collateral</span>
+          <span class="project-tag">Certificates</span>
+          <span class="project-tag">Booklets</span>
+          <span class="project-tag">Flyers</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <span class="project-num">05</span>
+        <p class="project-type">Brand Collaboration</p>
+        <h3 class="project-title">GIO — Workshop Bookmarks</h3>
+        <p class="project-desc">Custom Quranic dua bookmarks designed for GIO's student workshops. Gifted to participants as meaningful keepsakes, featuring wave illustrations and elegant Arabic calligraphy.</p>
+        <div class="project-tags">
+          <span class="project-tag">Custom Print</span>
+          <span class="project-tag">Gifting</span>
+          <span class="project-tag">Illustration</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <span class="project-num">06</span>
+        <p class="project-type">Brand Collaboration</p>
+        <h3 class="project-title">Sobani's — Customer Gifting</h3>
+        <p class="project-desc">Branded bookmarks and Dua cards gifted to customers with every purchase. A thoughtful brand touchpoint that added spiritual meaning to a retail experience.</p>
+        <div class="project-tags">
+          <span class="project-tag">Retail Branding</span>
+          <span class="project-tag">Customer Gifting</span>
+          <span class="project-tag">Print</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-num">07</span>
+        <p class="project-type">Festive Design</p>
+        <h3 class="project-title">Eid Collection</h3>
+        <p class="project-desc">A full festive suite: Eidi envelopes, gift tags, and illustrated Eidi cards for children. Coherent visual identity across 3 product types with Islamic motifs and warm palettes.</p>
+        <div class="project-tags">
+          <span class="project-tag">Illustration</span>
+          <span class="project-tag">Packaging</span>
+          <span class="project-tag">Kids Design</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <span class="project-num">08</span>
+        <p class="project-type">Surface & Pattern Design</p>
+        <h3 class="project-title">Islamic Sticker Sheet</h3>
+        <p class="project-desc">40+ original Islamic-themed stickers combining illustration, calligraphy, and motivational messaging. Designed for journals, planners, and festive packaging.</p>
+        <div class="project-tags">
+          <span class="project-tag">Illustration</span>
+          <span class="project-tag">Pattern Design</span>
+          <span class="project-tag">Original Art</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <span class="project-num">09</span>
+        <p class="project-type">Editorial Design</p>
+        <h3 class="project-title">Booklets & Course Material</h3>
+        <p class="project-desc">Multi-page educational booklets designed for Islamic courses and workshops. Covers layout, typesetting, and print-ready production for professional distribution.</p>
+        <div class="project-tags">
+          <span class="project-tag">Editorial Layout</span>
+          <span class="project-tag">Booklet Design</span>
+          <span class="project-tag">Print-Ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS BAND -->
+<div class="clients-band">
+  <div class="clients-inner">
+    <h3 class="clients-heading reveal">Brands I've <em>worked with</em></h3>
+    <div class="clients-list reveal">
+      <div class="client-item">
+        <div class="client-name">Al-Khair Foundation</div>
+        <div class="client-type">Islamic Education · Nagpur</div>
+      </div>
+      <div class="client-item">
+        <div class="client-name">GIO</div>
+        <div class="client-type">Islamic Organisation</div>
+      </div>
+      <div class="client-item">
+        <div class="client-name">Sobani's</div>
+        <div class="client-type">Retail Brand</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="label reveal">
+    <div class="label-line"></div>
+    <span>Capabilities</span>
+  </div>
+  <h2 class="section-heading reveal">What I <em>bring</em></h2>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🖨️</div>
+      <h4 class="skill-name">Print Design</h4>
+      <p class="skill-desc">Planners, booklets, flyers, brochures, certificates — print-ready layouts with precision and care.</p>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">✏️</div>
+      <h4 class="skill-name">Illustration</h4>
+      <p class="skill-desc">Original Islamic illustrations, floral motifs, character design, and sticker artwork.</p>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon">🔤</div>
+      <h4 class="skill-name">Typography</h4>
+      <p class="skill-desc">Bilingual layouts with Arabic calligraphy and English text — balanced, readable, elegant.</p>
+    </div>
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-icon">📦</div>
+      <h4 class="skill-name">Brand Collateral</h4>
+      <p class="skill-desc">Custom gifting, packaging inserts, and branded stationery for organisations and retail.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <h4 class="skill-name">Canva (Expert)</h4>
+      <p class="skill-desc">Advanced Canva workflows — custom templates, brand kits, and print-quality exports.</p>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">📐</div>
+      <h4 class="skill-name">Layout & Composition</h4>
+      <p class="skill-desc">Structured editorial grids, visual hierarchy, and clean aesthetic composition.</p>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon">🌿</div>
+      <h4 class="skill-name">Islamic Design</h4>
+      <p class="skill-desc">Deep understanding of Islamic aesthetics, motifs, cultural sensitivity, and devotional context.</p>
+    </div>
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-icon">📬</div>
+      <h4 class="skill-name">Client Delivery</h4>
+      <p class="skill-desc">Bulk order management, custom client briefs, and timely print-file delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<div class="philosophy-section">
+  <p class="philosophy-quote reveal">"Good design doesn't just look beautiful — it communicates something true, and leaves the person who holds it feeling it was made for them."</p>
+  <p class="philosophy-attr reveal">— Yusra Ali</p>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="label reveal">
+    <div class="label-line"></div>
+    <span>Contact</span>
+  </div>
+  <h2 class="section-heading reveal">Let's work <em>together</em></h2>
+
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-item">
+        <span class="contact-key">Email</span>
+        <a href="mailto:yusrasyed07@gmail.com" class="contact-val">yusrasyed07@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-key">Phone</span>
+        <a href="tel:+918087430414" class="contact-val">+91-8087430414</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-key">Instagram</span>
+        <a href="https://instagram.com/amanah.creates" target="_blank" class="contact-val">@amanah.creates</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-key">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/yusra-syed-ali2306/" target="_blank" class="contact-val">linkedin.com/in/yusra-syed-ali2306</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-key">Location</span>
+        <span class="contact-val">Nagpur, Maharashtra, India</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-key">Status</span>
+        <span class="contact-val" style="color: #6a9e6a;">Open to Opportunities</span>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <h3 class="contact-right-text">Available for freelance,<br>full-time & <em>contract work</em></h3>
+      <p class="contact-note">I'm currently open to full-time graphic design roles, freelance collaborations, and long-term brand partnerships. I bring reliability, a strong aesthetic sensibility, and genuine care in every project I take on.</p>
+      <a href="mailto:yusrasyed07@gmail.com" class="btn btn-dark">Send an Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Yusra <em>Ali</em></div>
+  <a href="mailto:yusrasyed07@gmail.com" class="footer-email">yusrasyed07@gmail.com</a>
+  <a href="https://www.linkedin.com/in/yusra-syed-ali2306/" target="_blank" class="footer-email">LinkedIn ↗</a>
+  <div class="footer-copy">© 2025 · Graphic Designer · Nagpur, India</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
